@@ -1,0 +1,70 @@
+{
+  "type": "record",
+  "name": "User",
+  "namespace": "com.kafkademo.model",
+  "doc": "User record with schema validation",
+  "fields": [
+    {
+      "name": "id",
+      "type": "string",
+      "doc": "Unique user identifier"
+    },
+    {
+      "name": "username",
+      "type": "string",
+      "doc": "Username (required)"
+    },
+    {
+      "name": "email",
+      "type": "string",
+      "doc": "Email address"
+    },
+    {
+      "name": "age",
+      "type": "int",
+      "doc": "User age"
+    },
+    {
+      "name": "isActive",
+      "type": "boolean",
+      "default": true,
+      "doc": "Account active status"
+    },
+    {
+      "name": "createdAt",
+      "type": "long",
+      "logicalType": "timestamp-millis",
+      "doc": "Account creation timestamp"
+    },
+    {
+      "name": "address",
+      "type": [
+        "null",
+        {
+          "type": "record",
+          "name": "Address",
+          "fields": [
+            {
+              "name": "street",
+              "type": "string"
+            },
+            {
+              "name": "city",
+              "type": "string"
+            },
+            {
+              "name": "state",
+              "type": "string"
+            },
+            {
+              "name": "zipCode",
+              "type": "string"
+            }
+          ]
+        }
+      ],
+      "default": null,
+      "doc": "User address (optional)"
+    }
+  ]
+}
